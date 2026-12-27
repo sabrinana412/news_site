@@ -1,11 +1,8 @@
 import os, json, re, datetime, feedparser, deepl
 
-FEEDS = {
-    "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
-    "CNN": "https://news.google.com/rss/search?q=site:cnn.com/*/*/*/world+when:2d&hl=en-US&gl=US&ceid=US:en",  # CNN 官方 RSS 已停更，改用 Google News
-    "연합뉴스": "https://www.yna.co.kr/rss/international.xml",
-}
-PER_FEED = 12
+# 新聞來源、則數、分類關鍵字都在 settings.json 調整
+S = json.load(open("settings.json", encoding="utf-8"))
+
 translator = deepl.DeepLClient(os.environ["DEEPL_API_KEY"].strip())
 translator.get_usage()  # 金鑰錯誤時直接停止並顯示失敗
 
@@ -16,22 +13,22 @@ except Exception:
     OLD = {}
 failed = 0
 
-# 分類關鍵字（以英文譯文比對，依序判定，先命中者優先）
-CATEGORIES = [
-    ("軍事安全", ["military","missile","troops","army","war","attack","strike","drone","nuclear","defense","defence","navy","ceasefire","weapon"]),
-    ("外交", ["diplomat","summit","foreign minister","embassy","talks","sanction","treaty","bilateral","united nations","nato","envoy","visit"]),
-    ("經貿", ["trade","tariff","economy","economic","market","stock","inflation","bank","export","import","investment","oil","currency","gdp","price"]),
-    ("政治", ["election","president","prime minister","parliament","government","vote","party","opposition","impeach","court","law","protest"]),
-    ("科技", ["ai","technology","tech","chip","semiconductor","cyber","space","satellite"]),
-    ("社會", ["police","killed","dead","fire","earthquake","flood","storm","climate","health","disease","crime","school"]),
-]
+def hits(text, kws):
+    n = 0
+    for k in kws:
+        # 全大寫的關鍵字（UN、AI）要求大小寫相同，避免誤判人名
+        flags = 0 if k.isupper() else re.I
+        n += bool(re.search(r"\b" + re.escape(k) + r"s?\b", text, flags))
+    return n
 
-def classify(text):
-    t = " " + text.lower() + " "
-    for name, kws in CATEGORIES:
-        if any(re.search(r"\b" + re.escape(k.strip()) + r"s?\b", t) for k in kws):
-            return name
-    return "其他"
+def classify(title, summary):
+    """標題命中算 2 分，摘要算 1 分；同分時以 settings.json 中較前面的分類為準"""
+    summary = re.sub(r"^\([^)]*Yonhap[^)]*\)[^=]*=\s*", "", summary)
+    best, score = "其他", 0
+    for name, kws in S["categories"].items():
+        n = 2 * hits(title, kws) + hits(summary, kws)
+        if n > score: best, score = name, n
+    return best
 
 def tr(text, lang):
     global failed
@@ -44,20 +41,23 @@ def tr(text, lang):
 def clean(s): return re.sub(r"<[^>]+>", "", s or "").strip()
 
 items = []
-for src, url in FEEDS.items():
+for src, url in S["feeds"].items():
     entries = feedparser.parse(url).entries
     print(src, len(entries))
-    if src == "CNN":
+    if not entries: print("::warning::", src, "沒有抓到新聞，請檢查 RSS 網址")
+    google = "news.google.com" in url
+    if google:
         entries = sorted(entries, key=lambda e: tuple(e.get("published_parsed") or ()), reverse=True)
-    for e in entries[:PER_FEED]:
+    for e in entries[:S["perFeed"]]:
         title, summ = clean(e.get("title")), clean(e.get("summary"))[:400]
-        if src == "CNN":  # Google News 只提供標題
-            title, summ = re.sub(r"\s+-\s+CNN.*$", "", title), ""
+        if google:  # Google News 只提供標題，結尾會加上媒體名稱
+            title, summ = re.sub(r"\s+-\s+[^-]+$", "", title), ""
         old = OLD.get(e.get("link"))
         if old and not old.get("retry") and old["orig_title"] == title and old["orig_summary"] == summ:
+            old["category"] = classify(old["en_title"], old["en_summary"])
             items.append(old); continue
         before = failed
-        is_ko = src == "연합뉴스"
+        is_ko = src in S["koreanSources"]
         en_t = tr(title, "EN-US") if is_ko else title
         en_s = tr(summ, "EN-US") if is_ko else summ
         items.append({
@@ -66,7 +66,7 @@ for src, url in FEEDS.items():
             "orig_title": title, "orig_summary": summ,
             "en_title": en_t, "en_summary": en_s,
             "zh_title": tr(title, "ZH-HANT"), "zh_summary": tr(summ, "ZH-HANT"),
-            "category": classify(en_t + " " + en_s),
+            "category": classify(en_t, en_s),
         })
         if failed > before: items[-1]["retry"] = True
 

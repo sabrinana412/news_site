@@ -1,0 +1,22 @@
+{
+  "title": "每日國際頭條",
+  "color": "#1a4d8f",
+  "background": "#f6f7f9",
+  "fontSize": 17,
+  "defaultMode": "both",
+  "perFeed": 12,
+  "feeds": {
+    "BBC": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "CNN": "https://news.google.com/rss/search?q=site:cnn.com/*/*/*/world+when:2d&hl=en-US&gl=US&ceid=US:en",
+    "연합뉴스": "https://www.yna.co.kr/rss/international.xml"
+  },
+  "koreanSources": ["연합뉴스"],
+  "categories": {
+    "外交": ["diplomat", "diplomatic", "diplomacy", "ambassador", "summit", "foreign minister", "foreign ministry", "embassy", "talks", "negotiation", "sanction", "sanctioned", "treaty", "bilateral", "united nations", "UN", "NATO", "envoy", "state visit", "alliance", "dinner with the leaders"],
+    "經貿": ["trade", "tariff", "economy", "economic", "market", "stock", "inflation", "bank", "export", "import", "investment", "investor", "oil", "currency", "GDP", "price", "company", "companies", "business", "takeover", "store", "acquisition"],
+    "政治": ["election", "president", "prime minister", "parliament", "congress", "government", "vote", "party", "opposition", "impeach", "impeachment", "protest", "protester", "minister", "bipartisan"],
+    "軍事安全": ["military", "missile", "troops", "army", "war", "warship", "attack", "airstrike", "strike", "drone", "nuclear", "defense", "defence", "navy", "ceasefire", "truce", "weapon", "airspace", "assassination", "rebel"],
+    "科技": ["AI", "technology", "tech", "chip", "semiconductor", "cyber", "satellite", "software", "GPS", "data"],
+    "社會": ["police", "killed", "died", "dead", "death", "fire", "earthquake", "flood", "storm", "heatwave", "avalanche", "landslide", "climate", "wildlife", "health", "disease", "crime", "school", "crush", "derailment", "crash", "trafficking", "loot", "concert"]
+  }
+}

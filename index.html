@@ -1,51 +1,102 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>每日國際頭條</title>
 <style>
-body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:900px;margin:auto;padding:16px;background:#f6f7f9;color:#222}
+:root{--main:#1a4d8f;--bg:#f6f7f9;--fs:17px}
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:900px;margin:auto;padding:16px;background:var(--bg);color:#222}
 h1{margin:0}.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer}
-button.on{background:#1a4d8f;color:#fff;border-color:#1a4d8f}
+button{border:1px solid #ccc;background:#fff;color:#222;border-radius:16px;padding:5px 12px;cursor:pointer;font-size:14px}
+button.on{background:var(--main);color:#fff;border-color:var(--main)}
 .card{background:#fff;border-radius:10px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0001;position:relative}
-.meta{font-size:12px;color:#666}.tag{background:#eef3fa;color:#1a4d8f;border-radius:6px;padding:1px 6px;margin-left:6px}
-.zh{font-size:17px;font-weight:600}.en{color:#444}.ko{color:#7a3e00}.s{font-size:14px;margin:4px 0}
-.star{position:absolute;right:12px;top:10px;font-size:22px;border:none;background:none;color:#e0a800}
-a{color:#1a4d8f}
+.meta{font-size:12px;color:#666}.card .meta{padding-right:44px;min-height:26px;margin-bottom:4px}
+.tag{background:#eef3fa;color:var(--main);border-radius:6px;padding:1px 6px;margin-left:6px}
+.zh{font-size:var(--fs);font-weight:600}.en{color:#444}.ko{color:#7a3e00}.s{font-size:14px;margin:4px 0}
+.star{position:absolute;right:4px;top:2px;width:44px;height:40px;padding:0;font-size:24px;line-height:1;border:none;background:none;color:#b07d00}
+a{color:var(--main)}
+#sync{margin:8px 0;font-size:13px;color:#555}#sync button{margin-left:6px}
+dialog{border:none;border-radius:12px;padding:20px;width:min(320px,85vw)}
+dialog input{display:block;width:100%;box-sizing:border-box;padding:10px;margin:8px 0;font-size:16px}
+#err{color:#b00020;font-size:13px;min-height:18px}
 </style></head><body>
-<h1>每日國際頭條</h1><div class="meta" id="upd"></div>
+<h1 id="title">每日國際頭條</h1><div class="meta" id="upd"></div>
+<div id="sync"></div>
 <div class="bar" id="modes"></div><div class="bar" id="srcs"></div><div class="bar" id="cats"></div>
 <div id="list"></div>
+<dialog id="dlg"><form id="login"><b>登入以同步收藏</b>
+<input id="em" type="email" placeholder="Email" autocomplete="username" required>
+<input id="pw" type="password" placeholder="密碼" autocomplete="current-password" required>
+<div id="err"></div><button class="on">登入</button> <button type="button" id="cancel">取消</button></form></dialog>
+<script src="firebase-config.js"></script>
 <script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const st={mode:"both",src:"全部",cat:"全部",fav:false};
-let favs=JSON.parse(localStorage.getItem("favs")||"{}"),items=[];
-const bar=(id,opts,key)=>{const el=document.getElementById(id);el.innerHTML="";
- opts.forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;
-  if((key==="fav"?st.fav:st[key])===v)b.className="on";
-  b.onclick=()=>{st[key]=v;render()};el.appendChild(b)})};
+let favs=JSON.parse(localStorage.getItem("favs")||"{}"),items=[],S={feeds:{BBC:"",CNN:"","연합뉴스":""},koreanSources:["연합뉴스"],categories:{外交:[],經貿:[],政治:[],軍事安全:[],科技:[],社會:[]}};
+function saveFavs(f){favs=f;localStorage.setItem("favs",JSON.stringify(f));render()}
+function bar(id,opts,key){$(id).innerHTML="";opts.forEach(([v,l])=>{const b=document.createElement("button");
+ b.textContent=l;if(st[key]===v)b.className="on";b.onclick=()=>{st[key]=v;render()};$(id).appendChild(b)})}
+function toggle(i){const f={...favs},on=!f[i.id];if(on)f[i.id]=i;else delete f[i.id];
+ saveFavs(f);window.cloudToggle?.(i,on)}
 function render(){
  bar("modes",[["both","中英對照"],["zh","僅中文"],["orig","僅原文"]],"mode");
- bar("srcs",["全部","BBC","CNN","연합뉴스"].map(s=>[s,s]).concat([[true,"★ 我的收藏"]]),"src");
- document.querySelector("#srcs button:last-child").onclick=()=>{st.fav=!st.fav;render()};
- if(st.fav)document.querySelector("#srcs button:last-child").className="on";
- const cats=["全部","外交","經貿","政治","軍事安全","科技","社會","其他"];
- bar("cats",cats.map(c=>[c,c+(c==="全部"?"":" ("+items.filter(i=>i.category===c).length+")")]),"cat");
- const pool=st.fav?Object.values(favs):items;
- const L=document.getElementById("list");L.innerHTML="";
- pool.filter(i=>(st.src==="全部"||st.src===true||i.source===st.src)&&(st.cat==="全部"||i.category===st.cat))
- .forEach(i=>{const d=document.createElement("div");d.className="card";
-  const ko=i.source==="연합뉴스";let h="";
-  if(st.mode!=="orig")h+=`<div class="zh">${i.zh_title}</div><div class="s">${i.zh_summary}</div>`;
-  if(st.mode==="both")h+=`<div class="en"><b>${i.en_title}</b><div class="s">${i.en_summary}</div></div>`;
-  if(ko&&st.mode!=="zh")h+=`<div class="ko"><b>${i.orig_title}</b><div class="s">${i.orig_summary}</div></div>`;
-  if(st.mode==="orig"&&!ko)h+=`<div class="en"><b>${i.orig_title}</b><div class="s">${i.orig_summary}</div></div>`;
-  d.innerHTML=`<button class="star">${favs[i.id]?"★":"☆"}</button>
-   <div class="meta">${i.source}<span class="tag">${i.category}</span> · ${i.published}</div>${h}
-   <a href="${i.link}" target="_blank">閱讀原文 →</a>`;
-  d.querySelector(".star").onclick=()=>{favs[i.id]?delete favs[i.id]:favs[i.id]=i;
-   localStorage.setItem("favs",JSON.stringify(favs));render()};
-  L.appendChild(d)});
+ bar("srcs",["全部",...Object.keys(S.feeds)].map(s=>[s,s]),"src");
+ const fb=document.createElement("button");fb.textContent="★ 我的收藏 ("+Object.keys(favs).length+")";fb.id="favbtn";
+ if(st.fav)fb.className="on";fb.onclick=()=>{st.fav=!st.fav;render()};$("srcs").appendChild(fb);
+ const pool=(st.fav?Object.values(favs):items).filter(i=>st.src==="全部"||i.source===st.src);
+ bar("cats",["全部",...Object.keys(S.categories),"其他"].map(c=>[c,c==="全部"?c:c+" ("+pool.filter(i=>i.category===c).length+")"]),"cat");
+ const L=$("list");L.innerHTML="";
+ pool.filter(i=>st.cat==="全部"||i.category===st.cat).forEach(i=>{
+  const d=document.createElement("div");d.className="card";
+  const ko=S.koreanSources.includes(i.source);let h="";
+  const blk=(c,t,s)=>`<div class="${c}"><b>${esc(t)}</b><div class="s">${esc(s)}</div></div>`;
+  if(st.mode!=="orig")h+=`<div class="zh">${esc(i.zh_title)}</div><div class="s">${esc(i.zh_summary)}</div>`;
+  if(st.mode==="both")h+=blk("en",i.en_title,i.en_summary);
+  if(ko&&st.mode!=="zh")h+=blk("ko",i.orig_title,i.orig_summary);
+  if(st.mode==="orig"&&!ko)h+=blk("en",i.orig_title,i.orig_summary);
+  d.innerHTML=`<button class="star" aria-label="收藏">${favs[i.id]?"★":"☆"}</button>
+   <div class="meta">${esc(i.source)}<span class="tag">${esc(i.category)}</span> · ${esc(i.published)}</div>${h}
+   <a href="${esc(i.link)}" target="_blank" rel="noopener">閱讀原文 →</a>`;
+  d.querySelector(".star").onclick=()=>toggle(i);L.appendChild(d)});
  if(!L.children.length)L.innerHTML="<p>沒有符合的新聞。</p>";
 }
-fetch("data/news.json?"+Date.now()).then(r=>r.json()).then(j=>{items=j.items;
- document.getElementById("upd").textContent="最後更新："+j.updated+"（台灣時間）";render()})
- .catch(()=>{document.getElementById("list").innerHTML="<p>尚無資料，請先執行一次 update-news。</p>"});
+(async()=>{
+ try{const r=await fetch("settings.json?"+Date.now());if(r.ok){S=await r.json();const c=document.documentElement.style;
+  c.setProperty("--main",S.color);c.setProperty("--bg",S.background);c.setProperty("--fs",S.fontSize+"px");
+  document.title=$("title").textContent=S.title;st.mode=S.defaultMode||"both"}}catch(e){console.warn(e)}
+ try{const j=await(await fetch("data/news.json?"+Date.now())).json();items=j.items;
+  $("upd").textContent="最後更新："+j.updated+"（台灣時間）"}catch(e){$("upd").textContent="尚無資料，請先執行一次 update-news。"}
+ render();
+})();
+</script>
+<script type="module">
+// ── 收藏同步（Firebase）──
+const cfg=window.firebaseConfig||{},box=$("sync");
+if(!cfg.apiKey){box.textContent="收藏只存在這台裝置（尚未設定同步）"}
+else try{
+ const V="https://www.gstatic.com/firebasejs/13.5.1/";
+ const [{initializeApp},A,F]=await Promise.all(["app","auth","firestore"].map(m=>import(V+"firebase-"+m+".js")));
+ const app=initializeApp(cfg),auth=A.getAuth(app);
+ const db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})});
+
+ const ref=(u,id)=>F.doc(db,"users",u,"favs",encodeURIComponent(id));
+ const fail=e=>{console.error(e);msg.textContent="同步失敗："+(e.code||e.message)};
+ let uid=null,stop=null,queue=[];const msg=document.createElement("span"),btn=document.createElement("button");box.append(msg,btn);
+ const write=(i,on)=>(on?F.setDoc(ref(uid,i.id),i):F.deleteDoc(ref(uid,i.id))).catch(fail);
+ window.cloudToggle=(i,on)=>{if(uid)write(i,on);else if(localStorage.syncedUid)queue.push([i,on])};
+ A.onAuthStateChanged(auth,u=>{
+  stop?.();stop=null;uid=u?.uid||null;
+  if(!u){delete localStorage.syncedUid;queue=[];msg.textContent="收藏只存在這台裝置";btn.textContent="登入同步";btn.onclick=()=>$("dlg").showModal();return}
+  msg.textContent="同步中…";btn.textContent="登出";btn.onclick=()=>A.signOut(auth);
+  // 第一次登入：把這台裝置原有的收藏合併上去；之後以雲端為準
+  if(localStorage.syncedUid!==uid){Object.values(favs).forEach(i=>write(i,true));localStorage.syncedUid=uid}
+  queue.forEach(q=>write(...q));queue=[];
+  stop=F.onSnapshot(F.collection(db,"users",uid,"favs"),{includeMetadataChanges:true},s=>{
+   if(s.metadata.fromCache)return;
+   const f={};s.forEach(d=>{const i=d.data();f[i.id]=i});saveFavs(f);
+   msg.textContent="收藏已同步："+u.email},fail);
+ });
+ $("cancel").onclick=()=>$("dlg").close();
+ $("login").onsubmit=async e=>{e.preventDefault();$("err").textContent="";
+  try{await A.signInWithEmailAndPassword(auth,$("em").value,$("pw").value);$("pw").value="";$("dlg").close()}
+  catch(x){$("err").textContent={"auth/invalid-credential":"Email 或密碼錯誤","auth/wrong-password":"Email 或密碼錯誤","auth/user-not-found":"Email 或密碼錯誤","auth/too-many-requests":"嘗試太多次，請稍後再試","auth/network-request-failed":"網路連線失敗"}[x.code]||x.code}};
+}catch(e){console.error(e);box.textContent="同步功能載入失敗，收藏仍會存在這台裝置"}
 </script></body></html>
