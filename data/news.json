@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 00:35",
+ "updated": "2026-12-28 00:50",
  "items": [
   {
    "id": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
@@ -25,7 +25,7 @@
    "en_summary": "UN ambassador Mike Waltz's remarks come as speculation grows that the US is considering taking military action against its Caribbean neighbour.",
    "zh_title": "美國大使表示，隨著軍事活動引發關注，古巴政權「搖搖欲墜」",
    "zh_summary": "美國駐聯合國大使麥克·沃爾茨發表上述言論之際，外界對美國正考慮對其加勒比海鄰國採取軍事行動的揣測日益升溫。",
-   "category": "軍事安全"
+   "category": "外交"
   },
   {
    "id": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
@@ -64,7 +64,7 @@
    "en_summary": "At least 12 people have died in the region in the past 48 hours, with experts linking El Niño to the heavier precipitation.",
    "zh_title": "喜馬拉雅山區創紀錄的降雪與降雨，加劇了雪崩與山崩的威脅",
    "zh_summary": "過去48小時內，該地區至少有12人死亡，專家將這波強降雨與聖嬰現象聯繫起來。",
-   "category": "其他"
+   "category": "社會"
   },
   {
    "id": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
@@ -90,7 +90,7 @@
    "en_summary": "The closure of the famous store, which opened in 1856, follows years of difficulties and recent failed takeover bids.",
    "zh_title": "擁有170年歷史的巴黎BHV百貨公司正式歇業",
    "zh_summary": "這家自1856年開業的著名商店，在歷經多年經營困境及近期收購提案接連失敗後，最終宣告歇業。",
-   "category": "其他"
+   "category": "經貿"
   },
   {
    "id": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
@@ -129,7 +129,7 @@
    "en_summary": "The incident comes a day after at least 19 people died in similar incidents in southern Nigeria.",
    "zh_title": "尼日利亞發生踩踏事故，造成21名正在排隊領取食物和聖誕禮物的民眾喪生",
    "zh_summary": "這起事件發生在尼日利亞南部發生類似事件、造成至少19人死亡的隔天。",
-   "category": "其他"
+   "category": "社會"
   },
   {
    "id": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
@@ -142,7 +142,7 @@
    "en_summary": "The official claims Turkey told Khalil al-Hayya they had tracked secret messages indicating an Israeli plot to kill Hamas leaders there.",
    "zh_title": "巴勒斯坦官員向BBC透露，土耳其因擔心哈馬斯領導人遭以色列暗殺，已將其置於保護之下",
    "zh_summary": "該官員聲稱，土耳其曾告知哈利勒·哈亞，他們已追蹤到一些秘密訊息，顯示以色列正策劃在當地暗殺哈馬斯領導人。",
-   "category": "其他"
+   "category": "軍事安全"
   },
   {
    "id": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
@@ -158,19 +158,6 @@
    "category": "軍事安全"
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa0hkSXVlNFYtRUtaVW1zQnFZb2FvZ0R1WGhJa0IxWkxQZGE3TVNnOGtZVjNvX3VNY200bUNfVG1EUExwb3EwSjZHR1VOeHNEaFFxVjlzbVJVQ2R6eHVJQmEyZDJxQXRYSmtmendreENrV3pTb2RDSVFmeXVJNWhZeU5hVHdEbGFmQ2xtY3Jja2xCZFFIM18yWVM4WDFVMXhOUFZjWGlFdTlTc0QwY0tPMVNTd0ZLSUkxMThqZ0pzWmZ1ekxvZ3c?oc=5",
-   "source": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa0hkSXVlNFYtRUtaVW1zQnFZb2FvZ0R1WGhJa0IxWkxQZGE3TVNnOGtZVjNvX3VNY200bUNfVG1EUExwb3EwSjZHR1VOeHNEaFFxVjlzbVJVQ2R6eHVJQmEyZDJxQXRYSmtmendreENrV3pTb2RDSVFmeXVJNWhZeU5hVHdEbGFmQ2xtY3Jja2xCZFFIM18yWVM4WDFVMXhOUFZjWGlFdTlTc0QwY0tPMVNTd0ZLSUkxMThqZ0pzWmZ1ekxvZ3c?oc=5",
-   "published": "Sun, 27 Dec 2026 12:43:00 GMT",
-   "orig_title": "Is Kim Jong Un’s daughter shredding the slopes with gear that’s sanctioned?",
-   "orig_summary": "",
-   "en_title": "Is Kim Jong Un’s daughter shredding the slopes with gear that’s sanctioned?",
-   "en_summary": "",
-   "zh_title": "金正恩的女兒是否正穿著符合制裁規定的裝備，在雪坡上盡情滑行？",
-   "zh_summary": "",
-   "category": "其他"
-  },
-  {
    "id": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbmNIQUhSTTViWmJXWnAtR3ZPMlBzc01OeC05Y3h3SzJQVm9RSDhfQVFFQU5TczhlY0ZYSjR6TEc5VlBBcHhmamVUYm5OcldGNTAxZHFVN041a3pYeFhFc1hqWjdES0RDMDc0c3hWWE1sYXpxYl9aNjRsTE8yMGd4VUN3WjZiVk9FUGt2YmNrV1BJc2tN?oc=5",
    "source": "CNN",
    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQbmNIQUhSTTViWmJXWnAtR3ZPMlBzc01OeC05Y3h3SzJQVm9RSDhfQVFFQU5TczhlY0ZYSjR6TEc5VlBBcHhmamVUYm5OcldGNTAxZHFVN041a3pYeFhFc1hqWjdES0RDMDc0c3hWWE1sYXpxYl9aNjRsTE8yMGd4VUN3WjZiVk9FUGt2YmNrV1BJc2tN?oc=5",
@@ -181,7 +168,7 @@
    "en_summary": "",
    "zh_title": "乘客拍攝台灣列車脫軌畫面",
    "zh_summary": "",
-   "category": "其他"
+   "category": "社會"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1UYU9IQlNWOThsUUFqLWZxRHpxVFVJekRaTGdpN0E1OGdDd3dEMC1aTmRTNmp5aGhKcGJ6MDBxOEF0RDFBNVNaMEQ4QjlFRTFlYUo3by1xSTVEZm5jc0NVSTVPNGJSZEl0NFdN?oc=5",
@@ -223,17 +210,30 @@
    "category": "軍事安全"
   },
   {
-   "id": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaVJZcEVGY0s2dmZOOVlVcVdMeGNxR042YmZGSkNrbGEtRlJYMnU5QzN6cUU4ODZ2ejZZbG9JYXExaHpPZmNSb0N0UDdrSkJZbFg5WHdZdDZNN3dQSmlpU3BVSE1CaklFOERvZmd0QTY1QXI4Wk1wRmk5cldKRzRYc0huZ0NKRnZITVpvRjdxQkVseW5QQzBQRXZQTEJ0M0pLY1h5ckk5STZRYV8tNm8zUVhR?oc=5",
+   "id": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSEk0MmVRNjZsOFlKSkY0ZExMbWZmR3pSbVZ1ZjE4SWNhX1h4Q2ZlTEhCT01fTzViSWFyTWNTX211d3VKUFhaZ2d6TldkWnJPSVZVeGluaUtDV3p4Umw0ZWRRZm5KZFF6LVVxZ01IcTA1ejNOMEdSYTlJaHFnd2VhS0xqQ1hDTElqWVpyZnpqTnR1VUVkZUhQWnNJVUE4bTYzWWQtSDRCSmx0QQ?oc=5",
    "source": "CNN",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOaVJZcEVGY0s2dmZOOVlVcVdMeGNxR042YmZGSkNrbGEtRlJYMnU5QzN6cUU4ODZ2ejZZbG9JYXExaHpPZmNSb0N0UDdrSkJZbFg5WHdZdDZNN3dQSmlpU3BVSE1CaklFOERvZmd0QTY1QXI4Wk1wRmk5cldKRzRYc0huZ0NKRnZITVpvRjdxQkVseW5QQzBQRXZQTEJ0M0pLY1h5ckk5STZRYV8tNm8zUVhR?oc=5",
-   "published": "Sat, 26 Dec 2026 08:50:00 GMT",
-   "orig_title": "US warship off Cuba as fears of military strike mount",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOSEk0MmVRNjZsOFlKSkY0ZExMbWZmR3pSbVZ1ZjE4SWNhX1h4Q2ZlTEhCT01fTzViSWFyTWNTX211d3VKUFhaZ2d6TldkWnJPSVZVeGluaUtDV3p4Umw0ZWRRZm5KZFF6LVVxZ01IcTA1ejNOMEdSYTlJaHFnd2VhS0xqQ1hDTElqWVpyZnpqTnR1VUVkZUhQWnNJVUE4bTYzWWQtSDRCSmx0QQ?oc=5",
+   "published": "Sat, 26 Dec 2026 14:24:00 GMT",
+   "orig_title": "Russia unleashes attacks on Ukraine as Christmas truce ends",
    "orig_summary": "",
-   "en_title": "US warship off Cuba as fears of military strike mount",
+   "en_title": "Russia unleashes attacks on Ukraine as Christmas truce ends",
    "en_summary": "",
-   "zh_title": "隨著對軍事打擊的擔憂日益加劇，一艘美國軍艦現身古巴外海",
+   "zh_title": "隨著聖誕停火期結束，俄羅斯對烏克蘭發動攻勢",
    "zh_summary": "",
    "category": "軍事安全"
+  },
+  {
+   "id": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYXU4WHRmVWhwRWZZeHIzU29lQjBGMGpQMzZDYUJjcjd6N2RZNlZzeEJSckZJSlR1MTFSMjFMYllZNXJFM1VyeHA0aE51VGpHUjZKRmpJTFEyZ3FMdzVjU3Y3XzFPNjVpQWY3QWlqZzJrd1EyaVAxb2NtTE5xM2FmVXBaamlHVk41S0F2c0EzdTI4enFvRmFfMjRWSTE5SWo2d19uT1RjcmtPXzJp?oc=5",
+   "source": "CNN",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYXU4WHRmVWhwRWZZeHIzU29lQjBGMGpQMzZDYUJjcjd6N2RZNlZzeEJSckZJSlR1MTFSMjFMYllZNXJFM1VyeHA0aE51VGpHUjZKRmpJTFEyZ3FMdzVjU3Y3XzFPNjVpQWY3QWlqZzJrd1EyaVAxb2NtTE5xM2FmVXBaamlHVk41S0F2c0EzdTI4enFvRmFfMjRWSTE5SWo2d19uT1RjcmtPXzJp?oc=5",
+   "published": "Sat, 26 Dec 2026 10:18:00 GMT",
+   "orig_title": "Fireworks explode during large fire in Philippines",
+   "orig_summary": "",
+   "en_title": "Fireworks explode during large fire in Philippines",
+   "en_summary": "",
+   "zh_title": "菲律賓發生大火，現場傳出煙火爆炸聲",
+   "zh_summary": "",
+   "category": "社會"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYktYdDlVV1ROaHVPRXZPWTNMXzFmaU5yZlVMWUw1Wm01T1BYT3lCT1p1Q0JKTElwSkJyZXU5ZjVFZFpjRlhhNkNvRXR5WkVnbTBma3ExcGhLT3psYUVfM0lmMmJ0UGZnOENnd1laajRlTHozOW1VcVZPSVFZZGRPSF9scHBJakpQN1VOOVhzZw?oc=5",
@@ -246,7 +246,7 @@
    "en_summary": "",
    "zh_title": "人類與野生動物的生存空間正日益狹窄。這些社群正學習如何成為更好的鄰居",
    "zh_summary": "",
-   "category": "其他"
+   "category": "社會"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9oazh4Wml6ODJaX1c4V2JVSDVsT1NNYnBIaXVnRktQS3lVS08yNHYyRV9zbzFNNlEyYVR3ZXU1SlpBbGgtalh3REx1bFhLVjNlS1JNRUJ0Z1dFandLb2NoUU1xZ2h0cW1CbXVKSmtNQjRyS1UwNVEtbi1nZWk?oc=5",
@@ -259,7 +259,7 @@
    "en_summary": "",
    "zh_title": "美國軍艦現身古巴外海",
    "zh_summary": "",
-   "category": "其他"
+   "category": "軍事安全"
   },
   {
    "id": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPMkVRMUJmSHJ6Mkw0TGFldjlPcmNMQ2pDckduVXdodGdSXzRkX1lObE02ODJQYTJPZm9hS3JCc2l5R21nMVBGYVhVZHNRUFh6Y3cyV0VCVUxtTXZvVDMzQmVYUE8zN3ZCTjZqV25wOXhrZFF4UEd1RlB2UUpYeVFLRGJNZldqb1N6?oc=5",
@@ -311,7 +311,7 @@
    "en_summary": "(Buenos Aires=Yonhap News) Correspondent Kim Seon-jeong = U.S. President Donald Trump is planning a year-end dinner with the leaders of “Shield of the Americas,” a security cooperation framework with Central and South American nations...",
    "zh_title": "川普突然召集「美洲盾牌」晚宴……僅有3位國家元首出席",
    "zh_summary": "（布宜諾斯艾利斯＝聯合新聞社）金善正 通訊員＝美國總統唐納德·川普計畫與中南美洲國家的安全合作機制「美洲盾牌」各國元首共進年終晚宴……",
-   "category": "政治"
+   "category": "外交"
   },
   {
    "id": "https://www.yna.co.kr/view/AKR20261228000600071",
@@ -324,7 +324,7 @@
    "en_summary": "(Washington=Yonhap News) Correspondent Lee Yu-mi = As the Trump administration steps up military pressure on Cuba, there is bipartisan support in the U.S. Congress for Cuba...",
    "zh_title": "美國權衡對古巴進行軍事干預的可能性……國會內跨黨派反對聲浪日益高漲",
    "zh_summary": "（華盛頓＝聯合新聞社）特派員李有美＝在美國唐納德·川普政府對古巴加強軍事施壓之際，美國國會跨黨派支持古巴...",
-   "category": "軍事安全"
+   "category": "政治"
   },
   {
    "id": "https://www.yna.co.kr/view/AKR20261227062700009",
@@ -337,7 +337,7 @@
    "en_summary": "(Buenos Aires=Yonhap News) Correspondent Kim Seon-jeong = When a truck carrying 24 metric tons of salmon overturned in the Patagonia region of southern Argentina, about 500 residents rushed to the scene...",
    "zh_title": "一輛載有24噸阿根廷鮭魚的卡車翻覆……約500名居民蜂擁而至進行搶劫",
    "zh_summary": "（布宜諾斯艾利斯＝聯合新聞社）金善正 通訊員＝在阿根廷南部巴塔哥尼亞地區，一輛載有24噸鮭魚的卡車翻覆，隨即有約500名居民蜂擁而至……",
-   "category": "其他"
+   "category": "社會"
   },
   {
    "id": "https://www.yna.co.kr/view/AKR20261227064600099",
@@ -428,7 +428,7 @@
    "en_summary": "(London=Yonhap News) Correspondent Kim Ji-yeon = At least 2,000 flights operated by British airlines this year were affected by Global Positioning System (GPS) signals suspected to have been tampered with by Russia...",
    "zh_title": "「英國2,000班航班受GPS虛假訊號影響……懷疑源自俄羅斯」",
    "zh_summary": "（倫敦＝聯合新聞社）特派員金智妍＝今年英國民航公司的航班中，至少有2,000班航班疑似受到俄羅斯幕後操縱的全球定位系統（GPS）訊號影響……",
-   "category": "其他"
+   "category": "科技"
   },
   {
    "id": "https://www.yna.co.kr/view/AKR20261227060000108",
