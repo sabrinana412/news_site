@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>每日國際頭條</title>
+<style>
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:900px;margin:auto;padding:16px;background:#f6f7f9;color:#222}
+h1{margin:0}.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{border:1px solid #ccc;background:#fff;border-radius:16px;padding:5px 12px;cursor:pointer}
+button.on{background:#1a4d8f;color:#fff;border-color:#1a4d8f}
+.card{background:#fff;border-radius:10px;padding:14px;margin:10px 0;box-shadow:0 1px 3px #0001;position:relative}
+.meta{font-size:12px;color:#666}.tag{background:#eef3fa;color:#1a4d8f;border-radius:6px;padding:1px 6px;margin-left:6px}
+.zh{font-size:17px;font-weight:600}.en{color:#444}.ko{color:#7a3e00}.s{font-size:14px;margin:4px 0}
+.star{position:absolute;right:12px;top:10px;font-size:22px;border:none;background:none;color:#e0a800}
+a{color:#1a4d8f}
+</style></head><body>
+<h1>每日國際頭條</h1><div class="meta" id="upd"></div>
+<div class="bar" id="modes"></div><div class="bar" id="srcs"></div><div class="bar" id="cats"></div>
+<div id="list"></div>
+<script>
+const st={mode:"both",src:"全部",cat:"全部",fav:false};
+let favs=JSON.parse(localStorage.getItem("favs")||"{}"),items=[];
+const bar=(id,opts,key)=>{const el=document.getElementById(id);el.innerHTML="";
+ opts.forEach(([v,l])=>{const b=document.createElement("button");b.textContent=l;
+  if((key==="fav"?st.fav:st[key])===v)b.className="on";
+  b.onclick=()=>{st[key]=v;render()};el.appendChild(b)})};
+function render(){
+ bar("modes",[["both","中英對照"],["zh","僅中文"],["orig","僅原文"]],"mode");
+ bar("srcs",["全部","BBC","CNN","연합뉴스"].map(s=>[s,s]).concat([[true,"★ 我的收藏"]]),"src");
+ document.querySelector("#srcs button:last-child").onclick=()=>{st.fav=!st.fav;render()};
+ if(st.fav)document.querySelector("#srcs button:last-child").className="on";
+ const cats=["全部","外交","經貿","政治","軍事安全","科技","社會","其他"];
+ bar("cats",cats.map(c=>[c,c+(c==="全部"?"":" ("+items.filter(i=>i.category===c).length+")")]),"cat");
+ const pool=st.fav?Object.values(favs):items;
+ const L=document.getElementById("list");L.innerHTML="";
+ pool.filter(i=>(st.src==="全部"||st.src===true||i.source===st.src)&&(st.cat==="全部"||i.category===st.cat))
+ .forEach(i=>{const d=document.createElement("div");d.className="card";
+  const ko=i.source==="연합뉴스";let h="";
+  if(st.mode!=="orig")h+=`<div class="zh">${i.zh_title}</div><div class="s">${i.zh_summary}</div>`;
+  if(st.mode==="both")h+=`<div class="en"><b>${i.en_title}</b><div class="s">${i.en_summary}</div></div>`;
+  if(ko&&st.mode!=="zh")h+=`<div class="ko"><b>${i.orig_title}</b><div class="s">${i.orig_summary}</div></div>`;
+  if(st.mode==="orig"&&!ko)h+=`<div class="en"><b>${i.orig_title}</b><div class="s">${i.orig_summary}</div></div>`;
+  d.innerHTML=`<button class="star">${favs[i.id]?"★":"☆"}</button>
+   <div class="meta">${i.source}<span class="tag">${i.category}</span> · ${i.published}</div>${h}
+   <a href="${i.link}" target="_blank">閱讀原文 →</a>`;
+  d.querySelector(".star").onclick=()=>{favs[i.id]?delete favs[i.id]:favs[i.id]=i;
+   localStorage.setItem("favs",JSON.stringify(favs));render()};
+  L.appendChild(d)});
+ if(!L.children.length)L.innerHTML="<p>沒有符合的新聞。</p>";
+}
+fetch("data/news.json?"+Date.now()).then(r=>r.json()).then(j=>{items=j.items;
+ document.getElementById("upd").textContent="最後更新："+j.updated+"（台灣時間）";render()})
+ .catch(()=>{document.getElementById("list").innerHTML="<p>尚無資料，請先執行一次 update-news。</p>"});
+</script></body></html>
